@@ -42,6 +42,10 @@ plain card.
   and `compaction-audit` — reads your local Claude Code transcripts and shows when
   each session was compacted, what triggered it, the context before and after,
   and how long the session had been idle.
+- `examples/` — small runnable examples that put one idea of the library into code.
+  Currently: `langgraph-delivery-loop` — a spec-to-merge loop (dispatch, review, fix
+  rounds, a person at the merge) written as a LangGraph graph, with a table of what
+  the framework covers and what stays your own work. Needs `pip install langgraph`.
 - `agents/` — fuller agent/subagent definitions (roles with contracts).
   Currently: `spec-writer`, `snapshot-reviewer`, `cycle-closer` — ported from Factory's contours (sanitized) —
   and `spec-drafter`, `memory-snapshot-reviewer`, `cycle-close-verifier` — ported from the operator-side subagents used alongside Factory (sanitized).

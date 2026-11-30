@@ -7,9 +7,10 @@ A small, curated library of prompts ("skills") and agent definitions built aroun
 ## 2. Main technologies
 
 - **Markdown**: skills, agent definitions, runbook documents, study write-ups.
-- **Python 3**, standard library only, with no third-party packages and no packaging/dependency file:
+- **Python 3**, standard library only for the tools and probes, with no packaging/dependency file (one example needs a third-party package, listed below):
   - `tools/runbook`, `tools/chat-usage` and `tools/compaction-audit`: Python 3.8+.
   - `probes/mafia`: Python 3.10+.
+- `examples/langgraph-delivery-loop`: Python 3.8+ and the `langgraph` package (the only third-party dependency in the repository; nothing else imports it).
 - **unittest** (stdlib) for tests.
 - **Node.js**: optional. `runbook` uses it only to execute `node` blocks inside a runbook.
 - No web framework, no build step.
@@ -21,6 +22,7 @@ A small, curated library of prompts ("skills") and agent definitions built aroun
 - `tools/runbook/`: `runbook.py` engine, `FORMAT.md` spec, `examples/`, `tests/`.
 - `tools/chat-usage/`: `chat_usage.py` (reads VS Code Copilot Chat session files, writes `requests.csv` and `summary.md`), `tests/`.
 - `tools/compaction-audit/`: `compaction_audit.py` (reads Claude Code session transcripts, reports every compaction with its trigger, tokens before and after, and idle time), `tests/`.
+- `examples/langgraph-delivery-loop/`: `delivery_loop.py` (a spec-to-merge loop as a LangGraph graph, no model calls), `test_delivery_loop.py`, `README.md`.
 - `probes/mafia/`: multi-agent conformity probe (`mafia_probe.py`), random-voter null model (`mafia_null.py`), statistics (`mafia_stats.py`), cost ledger (`runlog.py`), and `STUDY.md`.
 
 ## 4. How to run locally
@@ -34,6 +36,7 @@ cd skills
 python3 tools/runbook/tests/test_runbook.py
 python3 tools/chat-usage/tests/test_chat_usage.py
 python3 tools/compaction-audit/tests/test_compaction_audit.py
+python3 examples/langgraph-delivery-loop/test_delivery_loop.py   # skipped unless langgraph is installed
 
 # runbook: probe a document (writes <file>.md.state.json next to it)
 python3 tools/runbook/runbook.py status tools/runbook/examples/demo-workspace.md
